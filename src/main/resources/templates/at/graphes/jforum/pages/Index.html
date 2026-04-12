@@ -1,20 +1,80 @@
-{#include at/graphes/jforum/components/Layout.html title="Welcome"}
+{#include at/graphes/jforum/components/Layout.html title="Forum Home"}
     {#body}
-    <table class="t-data-grid">
-        <thead>
-            <tr>
-                <th>Name</th>
-            </tr>
-        </thead>
-        <tbody>
-        {#for board in boards}
-            <tr>
-                <td>
-                    <a href="/board/{board.id}">{board.name}</a>
-                </td>
-            </tr>
-        {/for}
-        </tbody>
-    </table>
+
+    <!-- BEGIN: ForumCategory_General -->
+    <section class="mb-8 rounded-lg overflow-hidden border border-blue-900 shadow-lg">
+        <div class="category-header px-4 py-2 font-bold text-sm">
+            BOARDS
+        </div>
+        <table class="forum-table">
+            <thead>
+                <tr>
+                    <th class="w-12"></th>
+                    <th>Forum</th>
+                    <th class="w-48">Last Post</th>
+                    <th class="w-20 text-center">Threads</th>
+                    <th class="w-20 text-center">Posts</th>
+                </tr>
+            </thead>
+            <tbody>
+                {#for board in boards}
+                <tr class="forum-row">
+                    <td class="text-center">
+                        <div class="icon-wrapper mx-auto">
+                            <!-- Mock status icon for now -->
+                            <img alt="Read" class="status-icon h-12 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4XgH22ltRJJ7os-tTyzmbpwH7EXGZ_oYxqu_oM3Z7I_pxov9cj24yF8Un-JC3fw8cUbXm1hegXC-Tg8UNeJhNfbv4V5ISjuY_82m93I6bjIHeMApVRkMKBtWYIY0aJxiQmVmqRRzW4zW8LveQzKqJJcyC6cH-D6pR57qJ6hQ5pLB4IxkxUZXx7y34OpdzloHgN-Kn5vI8lneRIXsAGDwqiYmFNAN2b4wIN_C3Qj3Rw4oCVRA_m285fC7-rC13Ag8rlrYrCvjxu2Q" style="object-fit: cover; object-position: 28% center; transform: scale(3.5);">
+                        </div>
+                    </td>
+                    <td>
+                        <h3 class="font-bold text-blue-900 text-lg hover:underline"><a href="/board/{board.id}">{board.name}</a></h3>
+                        <p class="text-xs text-gray-500">{board.description ?: 'No description available.'}</p>
+                    </td>
+                    <td class="text-xs leading-tight">
+                        <span class="text-gray-400">N/A</span>
+                    </td>
+                    <td class="text-center text-sm font-bold text-gray-600">{board.topics.size}</td>
+                    <td class="text-center text-sm font-bold text-gray-600">N/A</td>
+                </tr>
+                {/for}
+            </tbody>
+        </table>
+    </section>
+    <!-- END: ForumCategory_General -->
+
+    <!-- BEGIN: Statistics -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Who's Online -->
+        <div class="bg-white border border-gray-300 rounded overflow-hidden shadow-sm">
+            <div class="bg-gray-100 px-3 py-1 border-b border-gray-200 text-xs font-bold text-blue-800">WHO'S ONLINE</div>
+            <div class="p-3 text-xs leading-relaxed">
+                <p>Currently there are <strong>142 users</strong> online. (15 members and 127 guests)</p>
+                <hr class="my-2 border-gray-100">
+                <p class="text-gray-600">
+                    Most users ever online was 438 on Aug 12, 2004 at 08:22 PM.
+                </p>
+                <p class="mt-2">
+                    <span class="font-bold">Active Members:</span>
+                    <span class="text-blue-600">Admin</span>,
+                    <span class="text-orange-600">Mod_Steve</span>,
+                    AquaUser, RetroGamer, MacAddict, PixelPush, WebMaster99
+                </p>
+            </div>
+        </div>
+
+        <!-- Forum Statistics -->
+        <div class="bg-white border border-gray-300 rounded overflow-hidden shadow-sm">
+            <div class="bg-gray-100 px-3 py-1 border-b border-gray-200 text-xs font-bold text-blue-800">FORUM STATISTICS</div>
+            <div class="p-3 text-xs leading-relaxed">
+                <ul class="space-y-1">
+                    <li>Threads: <strong>12,402</strong></li>
+                    <li>Posts: <strong>154,890</strong></li>
+                    <li>Members: <strong>4,211</strong></li>
+                    <li>Welcome to our newest member: <a class="text-blue-600 font-bold" href="#">CrystalClear88</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <!-- END: Statistics -->
+
     {/body}
 {/include}

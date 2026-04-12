@@ -1,259 +1,112 @@
+:root {
+  --aqua-blue-dark: #003366;
+  --aqua-blue-medium: #005599;
+  --aqua-blue-light: #e6f2ff;
+  --aqua-orange: #ff8c00;
+  --aqua-bg-grey: #f0f4f8;
+  --aqua-border: #a4bed4;
+}
+
 body {
-    margin: 0 auto;
-    padding: 0;
-    background: #FAFAFA;
-    text-align: justify;
-    font: 15px Arial, Helvetica, sans-serif;
-    color: #626262;
-    width: 740px;
+  background-color: var(--aqua-bg-grey);
+  font-family: "Lucida Grande", "Lucida Sans Unicode", Arial, Helvetica, sans-serif;
+  color: #333;
+  margin: 0;
+  padding: 0;
 }
 
-form {
-    margin: 0;
-    padding: 0;
+/* Glossy Header Effect */
+.aqua-gloss {
+  background: linear-gradient(to bottom, #005599 0%, #003366 50%, #002244 51%, #003366 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 2px 4px rgba(0,0,0,0.3);
+  border-bottom: 1px solid #001122;
 }
 
-form p {
-    margin: 5px;
+/* Subtle Glass Effect for Category Bars */
+.category-header {
+  background: linear-gradient(to bottom, #7fb3d5 0%, #003366 10%, #003366 90%, #7fb3d5 100%);
+  color: white;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+}
+
+/* Table Styling for Classic Forum Look */
+.forum-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 1px;
+  background-color: var(--aqua-border);
+}
+
+.forum-table th {
+  background-color: #d1e1f0;
+  color: #003366;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  padding: 0.5rem;
+  text-align: left;
+}
+
+.forum-table td {
+  background-color: #ffffff;
+  padding: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.forum-row:hover td {
+  background-color: #f8fbff;
+}
+
+/* Button Styling */
+.aqua-btn {
+  background: linear-gradient(to bottom, #ffb347, #ff8c00);
+  border: 1px solid #cc7000;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.2);
+  transition: all 0.2s;
+  padding: 5px 15px;
+  cursor: pointer;
+}
+
+.aqua-btn:hover {
+  filter: brightness(1.1);
+}
+
+/* Icon Sprite Management */
+.icon-wrapper {
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.status-icon {
+  max-width: none;
+}
+
+/* Basic Form Styles */
+form p, div.form-group {
+    margin: 10px 0;
 }
 
 form label {
     display: inline-block;
-    width: 100px;
+    width: 120px;
     vertical-align: top;
-}
-
-input, a.btn {
-    padding: 5px;
-    margin: 3px;
-    display: inline-block;
-    background-color: #FEFEFE;
-    border: 1px solid #626262;
-    font: normal 1em Arial, Helvetica, sans-serif;
-}
-
-.header-member-panel {
-    float:right;
-    margin: 20px 10px 10px 10px;
-}
-
-h1, h1 a, h2, h2 a, h3, h3 a {
-    margin: 0;
-    text-decoration: none;
-    font-family: Tahoma, Georgia, "Times New Roman", Times, serif;
-    font-weight: normal;
-    color: #444444;
-}
-
-h1 {
-    letter-spacing: -1px;
-    font-size: 2.2em;
-    font-family: Verdana, Arial, Helvetica, sans-serif;
-}
-
-h2 {
-    letter-spacing: -1px;
-    font-size: 2em;
-    margin-bottom: 10px;
-}
-
-h3 {
-    font-size: 1.4em;
-}
-
-p, ol, ul {
-    margin-bottom: 2em;
-    line-height: 200%;
-}
-
-blockquote {
-    margin: 0 0 0 1.5em;
-    padding-left: 1em;
-    border-left: 5px solid #DDDDDD;
-}
-
-a {
-    color: #626262;
     font-weight: bold;
-    text-decoration: none;
+    color: var(--aqua-blue-dark);
 }
 
-a:hover {
-    color: #858585;
-}
-
-.msg-view {
-    border: 1px solid #757575;
-    margin: 5px 0 5px 0;
-    width:100%;
-}
-
-.msg-view-header {
-    background-color: #DDDDDD;
-    padding: 4px;
-}
-
-.msg-view-body {
-    padding: 10px;
-}
-
-.topic-message-list {
-    margin : 20px 0 10px 0;
-}
-
-
-/* Header */
-
-div.header {
-    height: 42px;
-}
-
-div.logo h1, div.logo p {
-    float: left;
-
-}
-
-div.logo a {
-    font-family: serif;
-    font-style: italic;
-    font-variant: small-caps;
-    font-size:0.7em;
-}
-
-div.logo h1 {
-    padding: 0px 0 0 10px;
-}
-
-div.logo p {
-    margin: 0;
-    padding: 5px;
-    line-height: normal;
-    font-family: serif;
-    font-size: 14px;
-}
-
-
-div.logo a {
-    text-decoration: none;
-    color: #BABABA;
-}
-
-/* Page */
-
-
-/* Content */
-
-div.content {
-    width: 100%;
-}
-
-.post {
-    margin-bottom: 10px;
-}
-
-.post .title h2 {
-    font-family: serif;
-    padding: 10px 10px 0 0px;
-    font-weight: normal;
-    font-size: 2.2em;
-}
-
-.post .title p {
-    margin: 0;
-    padding: 0 0 10px 0px;
-    line-height: normal;
-    color: #BABABA;
-}
-
-.post .title p a {
-    color: #BABABA;
-}
-
-
-.post .links {
-    margin: 0;
-    padding: 0 30px 30px 0px;
-}
-
-.post .links a {
-    display: block;
-    float: left;
-    margin-right: 10px;
-    margin-bottom: 5px;
-    text-align: center;
-    text-decoration: none;
-    font-weight: bold;
-    color: #FFFFFF;
-}
-
-.post .links a:hover {
-}
-
-.post .links .more {
-    width: 128px;
-    height: 30px;
-    background: url(images/img03.jpg) no-repeat left center;
-}
-
-.post .links .comments {
-    width: 152px;
-    height: 30px;
-    background: url(images/img04.jpg) no-repeat left center;
-}
-
-
-table.t-data-grid{
-    width: 100%;
-}
-
-table.t-data-grid th {
-    background-color : #BABABA;
-}
-
-table.t-data-grid tbody tr td {
+input[type="text"], input[type="password"], textarea {
     padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 300px;
 }
 
-dl.t-beandisplay {
-    border:none;
-    background:inherit;
-}
-
-dl.t-beandisplay dt {
-    font-weight: bold;
-    padding: 5px;
-}
-dl.t-beandisplay dd {
-    padding: 5px;
-}
-
-
-/* Footer */
-
-div.footer {
-    padding: 10px;
-    border-top: 1px solid #757575;
-}
-
-div.footer p {
-    margin-bottom: 1em;
-    text-align: center;
-    line-height: normal;
-    font-size: .9em;
-    color: #BABABA;
-}
-
-div.footer a {
-    padding: 0 20px;
-    text-decoration: none;
-    color: #DDDDDD;
-}
-
-div.footer a:hover {
-    color: #FFFFFF;
-}
-
-
-div.footer .legal a {
-    padding: 0;
+textarea {
+    height: 150px;
 }
