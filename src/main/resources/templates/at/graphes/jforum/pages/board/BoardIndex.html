@@ -1,29 +1,55 @@
 {#include at/graphes/jforum/components/Layout.html title=b.name}
     {#body}
-     <table class="t-data-grid">
-        <thead>
-            <tr>
-                <th> Title </th>
-                <th> Author </th>
-                <th> Post Date </th>
-                <th>  Reply Count </th>
-             </tr>
-        </thead>
-        <tbody>
-        {#for t in b.topics}
-        <tr>
-            <td style="width:50%">
-                <a href="/topic/{t.id}">{t.title}</a>
-            </td>
-            <td> {#userLink user=t.author /} </td>
-            <td> {t.postDate} </td>
-            <td> {t.postCount} </td>
-        </tr>
-        {/for}
-        </tbody>
-    </table>
-    <p>
-     <a href="/topic/create?board={b.id}" class="btn"> Create Topic </a>
-     </p>
+
+    <div class="flex justify-between items-center mb-4">
+        <div>
+            <p class="text-sm text-gray-500">{b.description}</p>
+        </div>
+        <a href="/topic/create?board={b.id}" class="aqua-btn px-6 py-2 text-sm flex items-center gap-2">
+            <span>NEW TOPIC</span>
+        </a>
+    </div>
+
+    <section class="mb-8 rounded-lg overflow-hidden border border-blue-900 shadow-lg">
+        <div class="category-header px-4 py-2 font-bold text-sm">
+            TOPICS IN {b.name.toUpperCase()}
+        </div>
+        <table class="forum-table">
+            <thead>
+                <tr>
+                    <th class="w-12"></th>
+                    <th>Topic Title</th>
+                    <th class="w-48">Author</th>
+                    <th class="w-20 text-center">Replies</th>
+                    <th class="w-48 text-right">Post Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {#for t in b.topics}
+                <tr class="forum-row">
+                    <td class="text-center">
+                        <div class="icon-wrapper mx-auto">
+                            <!-- Mock status icon -->
+                            <img alt="Read" class="status-icon h-12 w-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4XgH22ltRJJ7os-tTyzmbpwH7EXGZ_oYxqu_oM3Z7I_pxov9cj24yF8Un-JC3fw8cUbXm1hegXC-Tg8UNeJhNfbv4V5ISjuY_82m93I6bjIHeMApVRkMKBtWYIY0aJxiQmVmqRRzW4zW8LveQzKqJJcyC6cH-D6pR57qJ6hQ5pLB4IxkxUZXx7y34OpdzloHgN-Kn5vI8lneRIXsAGDwqiYmFNAN2b4wIN_C3Qj3Rw4oCVRA_m285fC7-rC13Ag8rlrYrCvjxu2Q" style="object-fit: cover; object-position: 28% center; transform: scale(3.5);">
+                        </div>
+                    </td>
+                    <td>
+                        <h3 class="font-bold text-blue-900 text-lg hover:underline"><a href="/topic/{t.id}">{t.title}</a></h3>
+                    </td>
+                    <td class="text-sm text-gray-700">
+                        {#userLink user=t.author /}
+                    </td>
+                    <td class="text-center text-sm font-bold text-gray-600">
+                        {t.postCount}
+                    </td>
+                    <td class="text-right text-xs text-gray-500">
+                        {t.postDate}
+                    </td>
+                </tr>
+                {/for}
+            </tbody>
+        </table>
+    </section>
+
     {/body}
 {/include}

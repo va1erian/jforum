@@ -1,60 +1,77 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-    <head>
-        <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
-        <title>{title}</title>
-        <link rel="stylesheet" href="/layout/layout.css" type="text/css"/>
-    </head>
-    <body>
-        <!-- start header -->
-        <div class="header">
-            <div class="logo">
-                <h1>
-                 <a href="/"> JForum </a>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>{title} - AquaBoard</title>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link rel="stylesheet" href="/layout/layout.css" type="text/css"/>
+</head>
+<body class="min-h-screen">
+    <!-- BEGIN: MainHeader -->
+    <header class="w-full">
+        <!-- Top Aqua Bar -->
+        <nav class="aqua-gloss px-6 py-3 flex justify-between items-center text-white">
+            <div class="flex items-center gap-4">
+                <h1 class="text-3xl font-black italic tracking-tighter" style="font-family: 'Arial Black', sans-serif;">
+                    <a href="/">JForum</a>
                 </h1>
-            </div>
-            <div class="header-member-panel">
-                {#if auth.loggedIn}
-                Hello {#userLink user=auth.loggedUser /}
-                &nbsp;&bull;&nbsp;
-                <a href="/privatemessage"> Private Messages </a>
-                &nbsp;&bull;&nbsp;
-                <a href="/logout"> Log out </a>
-                {#else}
-                    <a href="/login"> Log in</a>
-                    &nbsp;&bull;&nbsp;
-                    <a href="/register"> Register</a>
-                {/if}
-            </div>
-        </div>
-        <!-- end header -->
-        <!-- start page -->
-        <div class="page">
-            <!-- start content -->
-            <div class="content">
-                <div class="post">
-                    <div class="title">
-                        <h2>{title}</h2>
-                    </div>
-                    <div class="entry">
-                        {#insert body}{/insert}
-                    </div>
+                <div class="hidden md:flex gap-6 text-sm font-bold uppercase tracking-wide ml-8">
+                    <a class="hover:text-orange-400 transition-colors" href="/">Home</a>
+                    <a class="hover:text-orange-400 transition-colors" href="#">Search</a>
+                    <a class="hover:text-orange-400 transition-colors" href="#">Member List</a>
+                    <a class="hover:text-orange-400 transition-colors" href="#">Profile</a>
                 </div>
             </div>
-            <!-- end content -->
+            <div class="flex items-center gap-4">
+                {#if auth.loggedIn}
+                    <span class="text-xs">Welcome back, <strong>{#userLink user=auth.loggedUser /}</strong></span>
+                    <a href="/privatemessage" class="text-xs hover:text-orange-400">PMs</a>
+                    <a href="/logout"><button class="aqua-btn px-4 py-1 text-xs">LOGOUT</button></a>
+                {#else}
+                    <a href="/login" class="text-xs hover:text-orange-400">Log in</a>
+                    <a href="/register" class="text-xs hover:text-orange-400">Register</a>
+                {/if}
+            </div>
+        </nav>
+
+        <!-- Sub-header Branding -->
+        <div class="bg-white border-b border-gray-300 p-4 shadow-sm flex justify-between items-end">
+            <div class="text-gray-500 text-xs italic">
+                The crystal clear community for tech enthusiasts.
+            </div>
+            <div class="text-right">
+                <p class="text-xs text-gray-400">Current time: Oct 24, 2004, 02:45 PM</p>
+            </div>
         </div>
-        <!-- end page -->
-        <!-- start footer -->
-        <div class="footer">
-            <p class="legal">
-                Projet Java 2014 PPS APP3
-                &nbsp;&nbsp;&bull;&nbsp;&nbsp;
-                Hadrien BELLAHCENE + C&eacute;dric DOS SANTOS
-                &nbsp;&nbsp;&bull;&nbsp;&nbsp;
-                Icons by
-                <a href="http://famfamfam.com/">FAMFAMFAM</a>.
-            </p>
+    </header>
+    <!-- END: MainHeader -->
+
+    <!-- BEGIN: MainContent -->
+    <main class="container mx-auto my-6 px-4">
+        <!-- Action Bar -->
+        <div class="flex justify-between items-center mb-4">
+            <div class="text-sm">
+                <span class="text-blue-800 font-bold"><a href="/">AquaBoard</a></span> » <span class="text-gray-600">{title}</span>
+            </div>
         </div>
-        <!-- end footer -->
-    </body>
+
+        {#insert body}{/insert}
+    </main>
+    <!-- END: MainContent -->
+
+    <!-- BEGIN: Footer -->
+    <footer class="mt-12 mb-8 text-center text-xs text-gray-500">
+        <div class="flex justify-center gap-4 mb-4">
+            <a class="hover:underline" href="#">Mark All Forums Read</a> |
+            <a class="hover:underline" href="#">Contact Us</a> |
+            <a class="hover:underline" href="#">Archive</a> |
+            <a class="hover:underline" href="#">Privacy Policy</a>
+        </div>
+        <p>Powered by AquaBoard v2.1.0 &copy; 2001-2004 AquaSoft Systems.</p>
+        <p class="mt-1">Page generated in 0.0452 seconds.</p>
+    </footer>
+    <!-- END: Footer -->
+</body>
 </html>
