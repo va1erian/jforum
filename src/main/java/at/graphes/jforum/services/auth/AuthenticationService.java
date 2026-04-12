@@ -1,58 +1,40 @@
-/*
- * Copyright (C) 2014 valerian
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
-
 package at.graphes.jforum.services.auth;
 
-import at.graphes.jforum.services.domain.UserDAO;
 import at.graphes.jforum.entities.User;
+import at.graphes.jforum.services.domain.UserDAO;
+import jakarta.enterprise.context.RequestScoped;
+import jakarta.inject.Inject;
+import java.io.Serializable;
 import java.security.NoSuchAlgorithmException;
 import java.security.spec.InvalidKeySpecException;
+import java.util.Base64;
 import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
-import org.apache.tapestry5.ioc.annotations.Inject;
-import org.apache.tapestry5.services.ApplicationStateManager;
 
-/**
- *
- * @author valerian
- */
-public class AuthenticationService {
-    
+@RequestScoped
+public class AuthenticationService implements Serializable {
+
     static final byte[] salt = new byte[] { 11, 22, 33};
-    
-    @Inject
-    ApplicationStateManager sessionManager;
-    
+
+    private User loggedUser;
+
     @Inject
     UserDAO userDAO;
-        
-    public void tryLogin(String nick, String pass) throws AuthenticationException {
+
+    public User authenticate(String nick, String pass) throws AuthenticationException {
         User u = userDAO.findByNickname(nick);
         if(u == null) {
             throw new AuthenticationException("Unknown user");
         }
-        
-        if(!u.getPassHash().equals(new String(computeHash(pass)))) {
+
+        String passHash = Base64.getEncoder().encodeToString(computeHash(pass));
+        if(!u.getPassHash().equals(passHash)) {
             throw new AuthenticationException("Incorrect password.");
         }
-        
-        sessionManager.set(Long.class, u.getId());
+
+        return u;
     }
-    
+
     public byte[] computeHash(String pass) throws AuthenticationException {
         char[] chars = pass.toCharArray();
         byte[] secret = null;
@@ -64,19 +46,19 @@ public class AuthenticationService {
         } catch (NoSuchAlgorithmException | InvalidKeySpecException ex) {
             throw new AuthenticationException("An error occured during the authentication process " + ex.getMessage());
         }
-        
+
          return secret;
     }
-    
+
+    public void setLoggedUser(User user) {
+        this.loggedUser = user;
+    }
+
     public User getLoggedUser() {
-        return (User) userDAO.findById(sessionManager.get(Long.class));
+        return loggedUser;
     }
-    
+
     public boolean isLoggedIn() {
-        return sessionManager.exists(Long.class);
-    }
-    
-    public void logOut() {
-        sessionManager.set(Long.class, null);
+        return loggedUser != null;
     }
 }

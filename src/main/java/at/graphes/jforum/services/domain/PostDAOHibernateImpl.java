@@ -1,59 +1,42 @@
-/*
- * Copyright (C) 2014 valerian
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
-
 package at.graphes.jforum.services.domain;
 
 import at.graphes.jforum.entities.Post;
 import at.graphes.jforum.entities.Topic;
 import at.graphes.jforum.entities.User;
+import jakarta.enterprise.context.ApplicationScoped;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.transaction.Transactional;
 import java.util.List;
-import org.apache.tapestry5.ioc.annotations.Inject;
-import org.hibernate.Session;
 
-/**
- *
- * @author valerian
- */
+@ApplicationScoped
 public class PostDAOHibernateImpl implements PostDAO {
 
-    
+
     static String BY_TOPIC_QUERY = "SELECT p FROM Post p WHERE p.parent = :t ORDER BY p.postDate";
     static String BY_USER_QUERY  = "SELECT p FROM Post p WHERE p.author = :u ORDER BY p.postDate";
-    
+
     @Inject
-    private Session s;
-    
-    
+    private EntityManager s;
+
+
     @Override
     public Post find(long id) {
-        return (Post) s.get(Post.class, id);
+        return s.find(Post.class, id);
     }
 
     @Override
     public List<Post> findByTopic(Topic t) {
-        return s.createQuery(BY_TOPIC_QUERY).setParameter("t", t).list();
+        return s.createQuery(BY_TOPIC_QUERY, Post.class).setParameter("t", t).getResultList();
     }
 
     @Override
     public List<Post> findByUser(User u) {
-        return s.createQuery(BY_USER_QUERY).setParameter("u", u).list();
+        return s.createQuery(BY_USER_QUERY, Post.class).setParameter("u", u).getResultList();
     }
 
     @Override
+    @Transactional
     public Post save(Post p) {
         s.persist(p);
         s.flush();
@@ -62,8 +45,9 @@ public class PostDAOHibernateImpl implements PostDAO {
     }
 
     @Override
+    @Transactional
     public void delete(Post p) {
-        s.delete(p);
+        s.remove(s.contains(p) ? p : s.merge(p));
     }
-    
+
 }

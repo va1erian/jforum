@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+    <head>
+        <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+        <title>{title}</title>
+    </head>
+    <body>
+        <!-- start header -->
+        <div class="header">
+            <div class="logo">
+                <h1>
+                 <a href="/"> JForum </a>
+                </h1>
+            </div>
+            <div class="header-member-panel">
+                {#if auth.loggedIn}
+                Hello {#userLink user=auth.loggedUser /}
+                &nbsp;&bull;&nbsp;
+                <a href="/privatemessage"> Private Messages </a>
+                &nbsp;&bull;&nbsp;
+                <a href="/logout"> Log out </a>
+                {#else}
+                    <a href="/login"> Log in</a>
+                    &nbsp;&bull;&nbsp;
+                    <a href="/register"> Register</a>
+                {/if}
+            </div>
+        </div>
+        <!-- end header -->
+        <!-- start page -->
+        <div class="page">
+            <!-- start content -->
+            <div class="content">
+                <div class="post">
+                    <div class="title">
+                        <h2>{title}</h2>
+                    </div>
+                    <div class="entry">
+                        {#insert body}{/insert}
+                    </div>
+                </div>
+            </div>
+            <!-- end content -->
+        </div>
+        <!-- end page -->
+        <!-- start footer -->
+        <div class="footer">
+            <p class="legal">
+                Projet Java 2014 PPS APP3
+                &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+                Hadrien BELLAHCENE + C&eacute;dric DOS SANTOS
+                &nbsp;&nbsp;&bull;&nbsp;&nbsp;
+                Icons by
+                <a href="http://famfamfam.com/">FAMFAMFAM</a>.
+            </p>
+        </div>
+        <!-- end footer -->
+    </body>
+</html>

@@ -19,7 +19,6 @@ package at.graphes.jforum.services.domain;
 
 import at.graphes.jforum.entities.Message;
 import at.graphes.jforum.entities.User;
-import org.apache.tapestry5.hibernate.annotations.CommitAfter;
 
 /**
  *
@@ -31,6 +30,5 @@ public interface UserDAO {
     User findByNickname(String nick);
     User findByMessage(Message m);
     
-    @CommitAfter
     User save(User u);
 }

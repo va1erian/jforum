@@ -1,73 +1,56 @@
-/*
- * Copyright (C) 2014 valerian
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
-
 package at.graphes.jforum.pages;
 
 import at.graphes.jforum.entities.User;
 import at.graphes.jforum.services.auth.AuthenticationException;
 import at.graphes.jforum.services.auth.AuthenticationService;
 import at.graphes.jforum.services.domain.UserDAO;
+import io.quarkus.qute.Template;
+import io.quarkus.qute.TemplateInstance;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.FormParam;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.NewCookie;
+import jakarta.ws.rs.core.Response;
+import java.net.URI;
 import java.util.Date;
-import org.apache.tapestry5.annotations.Component;
-import org.apache.tapestry5.annotations.InjectComponent;
-import org.apache.tapestry5.annotations.Property;
-import org.apache.tapestry5.corelib.components.Form;
-import org.apache.tapestry5.corelib.components.PasswordField;
-import org.apache.tapestry5.ioc.annotations.Inject;
 
-/**
- *
- * @author valerian
- */
-public class Login  {
-    
-    @Property
-    private String nickname;
-    
-    @Property
-    private String password;
+@Path("/login")
+public class Login {
     
     @Inject
-    private AuthenticationService auth;
+    AuthenticationService auth;
     
     @Inject
-    private UserDAO userDAO;
-    
-    @InjectComponent("password")
-    private PasswordField passwordField;
-    
-    @Component
-    private Form loginForm;
-    
-    void onValidateFromLoginForm()
-    {
+    UserDAO userDAO;
+
+    @Inject @io.quarkus.qute.Location("at/graphes/jforum/pages/Login.html") Template LoginTemplate;
+
+    @GET
+    @Produces(MediaType.TEXT_HTML)
+    public TemplateInstance get() {
+        return LoginTemplate.data("auth", auth).data("error", null);
+    }
+
+    @POST
+    @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+    public Response login(@FormParam("nickname") String nickname, @FormParam("password") String password) {
         try {
-            auth.tryLogin(nickname, password);
-            User u = auth.getLoggedUser();
+            User u = auth.authenticate(nickname, password);
             u.setLastLogDate(new Date());
             userDAO.save(u);
             
+            return Response.seeOther(URI.create("/"))
+                    .cookie(new NewCookie("jforum_user_id", String.valueOf(u.getId()), "/", null, null, -1, false))
+                    .build();
         } catch(AuthenticationException e) {
-            loginForm.recordError(e.getMessage());
+            return Response.status(Response.Status.OK)
+                    .entity(LoginTemplate.data("auth", auth).data("error", e.getMessage()))
+                    .build();
         }
     }
-    
-    Object onSuccess() {
-        return Index.class;
-    }
-    
 }

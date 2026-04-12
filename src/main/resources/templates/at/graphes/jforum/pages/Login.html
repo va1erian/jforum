@@ -1,0 +1,20 @@
+{#include at/graphes/jforum/components/Layout.html title="Log in"}
+    {#body}
+    {#if error}
+        <div class="error">{error}</div>
+    {/if}
+    <form method="POST" action="/login">
+        <div>
+            <label for="nickname">Nickname:</label>
+            <input type="text" id="nickname" name="nickname" required />
+        </div>
+        <div>
+            <label for="password">Password:</label>
+            <input type="password" id="password" name="password" required />
+        </div>
+        <div>
+            <input type="submit" value="Log in" />
+        </div>
+    </form>
+    {/body}
+{/include}
