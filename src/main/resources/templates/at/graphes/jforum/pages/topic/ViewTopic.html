@@ -1,37 +1,58 @@
 {#include at/graphes/jforum/components/Layout.html title=topic.title}
     {#body}
-    <div class="topic-header">
-        <h1>{topic.title}</h1>
+
+    <div class="flex justify-between items-center mb-4">
+        <div>
+            <h1 class="text-2xl font-bold text-blue-900">{topic.title}</h1>
+        </div>
+        <a href="/post/new?topic={topic.id}" class="aqua-btn px-6 py-2 text-sm flex items-center gap-2">
+            <span>REPLY</span>
+        </a>
     </div>
 
-    <div class="post-list">
+    <div class="post-list space-y-4 mb-8">
         <!-- Original Topic Content -->
-        <div class="post-item">
-            <div class="post-author">
-                {#userLink user=topic.author /}
+        <div class="bg-white border border-blue-900 shadow-sm rounded-lg overflow-hidden">
+            <div class="category-header px-4 py-2 text-xs flex justify-between">
+                <span>{topic.postDate}</span>
+                <span>Original Post</span>
             </div>
-            <div class="post-date">{topic.postDate}</div>
-            <div class="post-content">
-                {#messageViewer message=topic /}
+            <div class="flex flex-col md:flex-row">
+                <div class="bg-blue-50 border-r border-blue-200 p-4 w-full md:w-48 flex-shrink-0 text-center md:text-left">
+                    <div class="font-bold text-blue-900 text-lg">{#userLink user=topic.author /}</div>
+                    <div class="text-xs text-gray-500 mt-1">Member</div>
+                </div>
+                <div class="p-4 flex-grow text-gray-800 text-sm leading-relaxed">
+                    {#messageViewer message=topic /}
+                </div>
             </div>
         </div>
 
         <!-- Replies -->
         {#for reply in topic.replies}
-        <div class="post-item">
-            <div class="post-author">
-                {#userLink user=reply.author /}
+        <div class="bg-white border border-blue-900 shadow-sm rounded-lg overflow-hidden">
+            <div class="category-header px-4 py-2 text-xs flex justify-between">
+                <span>{reply.postDate}</span>
+                <span>Reply</span>
             </div>
-            <div class="post-date">{reply.postDate}</div>
-            <div class="post-content">
-                {#messageViewer message=reply /}
+            <div class="flex flex-col md:flex-row">
+                <div class="bg-blue-50 border-r border-blue-200 p-4 w-full md:w-48 flex-shrink-0 text-center md:text-left">
+                    <div class="font-bold text-blue-900 text-lg">{#userLink user=reply.author /}</div>
+                    <div class="text-xs text-gray-500 mt-1">Member</div>
+                </div>
+                <div class="p-4 flex-grow text-gray-800 text-sm leading-relaxed">
+                    {#messageViewer message=reply /}
+                </div>
             </div>
         </div>
         {/for}
     </div>
 
-    <p>
-        <a href="/post/new?topic={topic.id}" class="btn"> Reply </a>
-    </p>
+    <div class="flex justify-end mb-8">
+        <a href="/post/new?topic={topic.id}" class="aqua-btn px-6 py-2 text-sm flex items-center gap-2">
+            <span>REPLY</span>
+        </a>
+    </div>
+
     {/body}
 {/include}
