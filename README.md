@@ -1,10 +1,8 @@
 jforum
 ======
 
-Basic forum web app made with Tapestry 5 and Hibernate. Written by Cedric and Hadrien.
+Basic forum web app migrated to Quarkus 3, Java 24, and Hibernate. Written by Cedric and Hadrien.
 
+To test the app, install all dependencies via Maven and run `mvn quarkus:dev`.
 
-To test the app, install all dependencies thru Maven and run the ``jetty:run'' 
-task.
-
-Be sure that the database is properly configured in the Hibernate config file.
+The database is configured to use an H2 in-memory database by default.
