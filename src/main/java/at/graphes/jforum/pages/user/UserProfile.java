@@ -1,34 +1,33 @@
-/*
- * Copyright (C) 2014 valerian
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
-
 package at.graphes.jforum.pages.user;
 
 import at.graphes.jforum.entities.User;
-import org.apache.tapestry5.annotations.PageActivationContext;
-import org.apache.tapestry5.annotations.Property;
+import at.graphes.jforum.services.auth.AuthenticationService;
+import io.quarkus.qute.Template;
+import io.quarkus.qute.TemplateInstance;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
 
-/**
- *
- * @author valerian
- */
+@Path("/user")
 public class UserProfile {
     
-   @PageActivationContext
-   @Property
-   private User user;
-   
+    @Inject
+    EntityManager em;
+
+    @Inject AuthenticationService auth;
+
+    @Inject @io.quarkus.qute.Location("at/graphes/jforum/pages/user/UserProfile.html") Template UserProfileTemplate;
+
+    @GET
+    @Path("/{id}")
+    @Produces(MediaType.TEXT_HTML)
+    public TemplateInstance get(@PathParam("id") Long id) {
+        User user = em.find(User.class, id);
+        return UserProfileTemplate.data("user", user)
+                          .data("auth", auth);
+    }
 }

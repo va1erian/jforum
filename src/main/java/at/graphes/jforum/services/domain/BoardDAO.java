@@ -19,7 +19,6 @@ package at.graphes.jforum.services.domain;
 
 import at.graphes.jforum.entities.*;
 import java.util.List;
-import org.apache.tapestry5.hibernate.annotations.CommitAfter;
 
 /**
  *
@@ -30,6 +29,5 @@ public interface BoardDAO {
     Board findById(Integer id);
     Board findByName(String name);
     
-    @CommitAfter
     Board save(Board b);
 }

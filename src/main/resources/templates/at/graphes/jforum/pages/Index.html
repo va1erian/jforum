@@ -1,0 +1,20 @@
+{#include at/graphes/jforum/components/Layout.html title="Welcome"}
+    {#body}
+    <table class="t-data-grid">
+        <thead>
+            <tr>
+                <th>Name</th>
+            </tr>
+        </thead>
+        <tbody>
+        {#for board in boards}
+            <tr>
+                <td>
+                    <a href="/board/{board.id}">{board.name}</a>
+                </td>
+            </tr>
+        {/for}
+        </tbody>
+    </table>
+    {/body}
+{/include}

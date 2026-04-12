@@ -1,0 +1,24 @@
+{#include at/graphes/jforum/components/Layout.html title="Private Messages"}
+    {#body}
+    <h1>Private Messages</h1>
+    <p><a href="/privatemessage/new" class="btn">New Private Message</a></p>
+    <table class="t-data-grid">
+        <thead>
+            <tr>
+                <th>Sender</th>
+                <th>Subject</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+        {#for msg in messages}
+            <tr>
+                <td>{#userLink user=msg.author /}</td>
+                <td>{msg.title}</td>
+                <td>{msg.postDate}</td>
+            </tr>
+        {/for}
+        </tbody>
+    </table>
+    {/body}
+{/include}

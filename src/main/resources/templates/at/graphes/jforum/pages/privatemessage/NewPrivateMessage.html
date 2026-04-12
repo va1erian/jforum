@@ -1,0 +1,25 @@
+{#include at/graphes/jforum/components/Layout.html title="New Private Message"}
+    {#body}
+    <h1>New Private Message</h1>
+    {#if error}
+        <div class="error">{error}</div>
+    {/if}
+    <form method="POST" action="/privatemessage/new">
+        <div>
+            <label for="recipientNickname">Recipient Nickname:</label>
+            <input type="text" id="recipientNickname" name="recipientNickname" value="{recipient.nickname ?: ''}" required />
+        </div>
+        <div>
+            <label for="title">Subject:</label>
+            <input type="text" id="title" name="title" required />
+        </div>
+        <div>
+            <label for="content">Message:</label>
+            <textarea id="content" name="content" required></textarea>
+        </div>
+        <div>
+            <input type="submit" value="Send Message" />
+        </div>
+    </form>
+    {/body}
+{/include}

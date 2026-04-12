@@ -2,11 +2,11 @@ package at.graphes.jforum.entities;
 
 import java.io.Serializable;
 import java.util.List;
-import javax.persistence.Entity;
-import static javax.persistence.FetchType.LAZY;
-import javax.persistence.GeneratedValue;
-import javax.persistence.Id;
-import javax.persistence.OneToMany;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 
 /**
  * Entity implementation class for Entity: Board
@@ -21,7 +21,7 @@ public class Board implements Serializable {
 	private String name;
 	private String description;
         
-	@OneToMany(targetEntity = Topic.class, fetch = LAZY, mappedBy="board")
+	@OneToMany(targetEntity = Topic.class, fetch = FetchType.LAZY, mappedBy="board")
 	private List<Topic> topics;
 	private static final long serialVersionUID = 1L;
 

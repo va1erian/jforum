@@ -1,37 +1,33 @@
-/*
- * Copyright (C) 2014 valerian
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
-
 package at.graphes.jforum.pages.topic;
 
-import at.graphes.jforum.entities.Post;
 import at.graphes.jforum.entities.Topic;
-import org.apache.tapestry5.annotations.PageActivationContext;
-import org.apache.tapestry5.annotations.Property;
+import at.graphes.jforum.services.auth.AuthenticationService;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.PathParam;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+import io.quarkus.qute.Template;
+import io.quarkus.qute.TemplateInstance;
 
-/**
- *
- * @author valerian
- */
+@Path("/topic")
 public class ViewTopic {
     
-    @PageActivationContext
-    @Property
-    private Topic topic;
-    
-    @Property
-    private Post reply;
+    @Inject
+    EntityManager em;
+
+    @Inject AuthenticationService auth;
+
+    @Inject @io.quarkus.qute.Location("at/graphes/jforum/pages/topic/ViewTopic.html") Template ViewTopicTemplate;
+
+    @GET
+    @Path("/{id}")
+    @Produces(MediaType.TEXT_HTML)
+    public TemplateInstance get(@PathParam("id") Long id) {
+        Topic topic = em.find(Topic.class, id);
+        return ViewTopicTemplate.data("topic", topic)
+                        .data("auth", auth);
+    }
 }

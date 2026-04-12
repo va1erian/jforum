@@ -2,71 +2,65 @@ package at.graphes.jforum.pages.topic;
 
 import at.graphes.jforum.entities.Board;
 import at.graphes.jforum.entities.Topic;
-import at.graphes.jforum.pages.Index;
 import at.graphes.jforum.services.auth.AuthenticationService;
-import at.graphes.jforum.services.auth.RequiresAuthentication;
 import at.graphes.jforum.services.domain.TopicDAO;
+import io.quarkus.qute.Template;
+import io.quarkus.qute.TemplateInstance;
+import jakarta.inject.Inject;
+import jakarta.persistence.EntityManager;
+import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.FormParam;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.QueryParam;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+import java.net.URI;
 import java.util.Date;
-import org.apache.tapestry5.annotations.ActivationRequestParameter;
-import org.apache.tapestry5.annotations.Component;
-import org.apache.tapestry5.annotations.Property;
-import org.apache.tapestry5.corelib.components.Form;
-import org.apache.tapestry5.ioc.annotations.Inject;
 
-/*
- * Copyright (C) 2014 valerian
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
-
-/**
- *
- * @author valerian
- */
-@RequiresAuthentication
+@Path("/topic/create")
 public class CreateTopic {
-    
-    @Inject
-    private AuthenticationService auth;
-    
-    @Property
-    @ActivationRequestParameter
-    private Board board;
-    
-    @Property private String title;
-    @Property private String content;
-    
-    @Component
-    private Form postForm;
-    
-    @Inject
-    private TopicDAO topicDAO;
-    
-    void onValidateFromPostForm() {
 
+    @Inject AuthenticationService auth;
+
+    @Inject
+    EntityManager em;
+
+    @Inject
+    TopicDAO topicDAO;
+
+    @Inject @io.quarkus.qute.Location("at/graphes/jforum/pages/topic/CreateTopic.html") Template CreateTopicTemplate;
+
+    @GET
+    @Produces(MediaType.TEXT_HTML)
+    public Response get(@QueryParam("board") Integer boardId) {
+        if (!auth.isLoggedIn()) {
+            return Response.seeOther(URI.create("/login")).build();
+        }
+        Board board = em.find(Board.class, boardId);
+        return Response.ok(CreateTopicTemplate.data("auth", auth).data("board", board)).build();
     }
-    
-    Object onSuccess() {
+
+    @POST
+    @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+    public Response post(@FormParam("boardId") Integer boardId,
+                         @FormParam("title") String title,
+                         @FormParam("content") String content) {
+        if (!auth.isLoggedIn()) {
+            return Response.seeOther(URI.create("/login")).build();
+        }
+
+        Board board = em.find(Board.class, boardId);
         Topic newTopic = new Topic();
-        
         newTopic.setTitle(title);
         newTopic.setContent(content);
         newTopic.setBoard(board);
         newTopic.setPostDate(new Date());
         newTopic.setAuthor(auth.getLoggedUser());
         topicDAO.save(newTopic);
-        
-        return Index.class;
+
+        return Response.seeOther(URI.create("/board/" + boardId)).build();
     }
 }

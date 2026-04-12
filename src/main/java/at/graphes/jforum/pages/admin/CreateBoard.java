@@ -1,45 +1,51 @@
-/*
- * Copyright (C) 2014 valerian
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- *
- * This program is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- * GNU General Public License for more details.
- *
- * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <http://www.gnu.org/licenses/>.
- */
-
 package at.graphes.jforum.pages.admin;
 
-import at.graphes.jforum.services.domain.BoardDAO;
 import at.graphes.jforum.entities.Board;
-import at.graphes.jforum.pages.Index;
-import at.graphes.jforum.services.auth.RequiresAuthentication;
-import org.apache.tapestry5.annotations.Property;
-import org.apache.tapestry5.ioc.annotations.Inject;
+import at.graphes.jforum.entities.User;
+import at.graphes.jforum.services.auth.AuthenticationService;
+import at.graphes.jforum.services.domain.BoardDAO;
+import io.quarkus.qute.Template;
+import io.quarkus.qute.TemplateInstance;
+import jakarta.inject.Inject;
+import jakarta.ws.rs.Consumes;
+import jakarta.ws.rs.FormParam;
+import jakarta.ws.rs.GET;
+import jakarta.ws.rs.POST;
+import jakarta.ws.rs.Path;
+import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
+import java.net.URI;
 
-/**
- *
- * @author valerian
- */
-@RequiresAuthentication
+@Path("/admin/create-board")
 public class CreateBoard {
-    
-    @Property private Board newBoard;
-    
-    @Inject   private BoardDAO boardDAO;
-    
-    Object onSuccess() {
-        
-        boardDAO.save(newBoard);
-        
-        return Index.class;
+
+    @Inject
+    BoardDAO boardDAO;
+
+    @Inject AuthenticationService auth;
+
+    @Inject @io.quarkus.qute.Location("at/graphes/jforum/pages/admin/CreateBoard.html") Template CreateBoardTemplate;
+
+    @GET
+    @Produces(MediaType.TEXT_HTML)
+    public Response get() {
+        if (!auth.isLoggedIn() || auth.getLoggedUser().getType() != User.Type.ADMINISTRATOR) {
+            return Response.status(Response.Status.FORBIDDEN).build();
+        }
+        return Response.ok(CreateBoardTemplate.data("auth", auth)).build();
     }
-    
+
+    @POST
+    @Consumes(MediaType.APPLICATION_FORM_URLENCODED)
+    public Response post(@FormParam("name") String name, @FormParam("description") String description) {
+        if (!auth.isLoggedIn() || auth.getLoggedUser().getType() != User.Type.ADMINISTRATOR) {
+            return Response.status(Response.Status.FORBIDDEN).build();
+        }
+        Board board = new Board();
+        board.setName(name);
+        board.setDescription(description);
+        boardDAO.save(board);
+        return Response.seeOther(URI.create("/")).build();
+    }
 }

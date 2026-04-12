@@ -2,11 +2,11 @@ package at.graphes.jforum.entities;
 
 
 import java.io.Serializable;
-import javax.persistence.CascadeType;
+import jakarta.persistence.CascadeType;
 
-import javax.persistence.Entity;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 /**
  * A reply to a topic 

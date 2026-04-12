@@ -21,7 +21,6 @@ import at.graphes.jforum.entities.Board;
 import at.graphes.jforum.entities.Topic;
 import at.graphes.jforum.entities.User;
 import java.util.List;
-import org.apache.tapestry5.hibernate.annotations.CommitAfter;
 
 /**
  *
@@ -34,7 +33,6 @@ public interface TopicDAO {
     List<Topic> findByUser(User u);
     
     Integer getPageCount();
-    @CommitAfter
     Topic save(Topic t);
     
     

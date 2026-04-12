@@ -1,0 +1,29 @@
+{#include at/graphes/jforum/components/Layout.html title=b.name}
+    {#body}
+     <table class="t-data-grid">
+        <thead>
+            <tr>
+                <th> Title </th>
+                <th> Author </th>
+                <th> Post Date </th>
+                <th>  Reply Count </th>
+             </tr>
+        </thead>
+        <tbody>
+        {#for t in b.topics}
+        <tr>
+            <td style="width:50%">
+                <a href="/topic/{t.id}">{t.title}</a>
+            </td>
+            <td> {#userLink user=t.author /} </td>
+            <td> {t.postDate} </td>
+            <td> {t.postCount} </td>
+        </tr>
+        {/for}
+        </tbody>
+    </table>
+    <p>
+     <a href="/topic/create?board={b.id}" class="btn"> Create Topic </a>
+     </p>
+    {/body}
+{/include}

@@ -1,0 +1,15 @@
+{#include at/graphes/jforum/components/Layout.html title="New Post"}
+    {#body}
+    <h1>Reply to {topic.title}</h1>
+    <form method="POST" action="/post/new">
+        <input type="hidden" name="topicId" value="{topic.id}" />
+        <div>
+            <label for="content">Content:</label>
+            <textarea id="content" name="content" required></textarea>
+        </div>
+        <div>
+            <input type="submit" value="Post Reply" />
+        </div>
+    </form>
+    {/body}
+{/include}

@@ -1,0 +1,37 @@
+{#include at/graphes/jforum/components/Layout.html title=topic.title}
+    {#body}
+    <div class="topic-header">
+        <h1>{topic.title}</h1>
+    </div>
+
+    <div class="post-list">
+        <!-- Original Topic Content -->
+        <div class="post-item">
+            <div class="post-author">
+                {#userLink user=topic.author /}
+            </div>
+            <div class="post-date">{topic.postDate}</div>
+            <div class="post-content">
+                {#messageViewer message=topic /}
+            </div>
+        </div>
+
+        <!-- Replies -->
+        {#for reply in topic.replies}
+        <div class="post-item">
+            <div class="post-author">
+                {#userLink user=reply.author /}
+            </div>
+            <div class="post-date">{reply.postDate}</div>
+            <div class="post-content">
+                {#messageViewer message=reply /}
+            </div>
+        </div>
+        {/for}
+    </div>
+
+    <p>
+        <a href="/post/new?topic={topic.id}" class="btn"> Reply </a>
+    </p>
+    {/body}
+{/include}

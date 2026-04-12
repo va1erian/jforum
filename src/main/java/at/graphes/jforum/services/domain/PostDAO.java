@@ -19,7 +19,6 @@ package at.graphes.jforum.services.domain;
 
 import at.graphes.jforum.entities.*;
 import java.util.List;
-import org.apache.tapestry5.hibernate.annotations.CommitAfter;
 
 /**
  *
@@ -30,8 +29,6 @@ public interface PostDAO {
     List<Post> findByTopic(Topic t);
     List<Post> findByUser(User u);
     
-    @CommitAfter
     Post save(Post p);
-    @CommitAfter
     void delete(Post p);
 }
