@@ -34,6 +34,8 @@ public interface TopicDAO {
     
     Integer getPageCount();
     Topic save(Topic t);
+    void delete(Topic t);
+    Topic findById(Long id);
     
     
 }

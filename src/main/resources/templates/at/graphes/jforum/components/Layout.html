@@ -26,9 +26,15 @@
             </div>
             <div class="flex items-center gap-4">
                 {#if auth.loggedIn}
-                    <span class="text-xs">Welcome back, <strong>{#userLink user=auth.loggedUser /}</strong></span>
-                    <a href="/privatemessage" class="text-xs hover:text-orange-400">PMs</a>
-                    <a href="/logout"><button class="aqua-btn px-4 py-1 text-xs">LOGOUT</button></a>
+                Hello {#userLink user=auth.loggedUser /}
+                {#if auth.loggedUser.type.toString() == "ADMINISTRATOR"}
+                &nbsp;&bull;&nbsp;
+                <a href="/admin"> Admin Dashboard </a>
+                {/if}
+                &nbsp;&bull;&nbsp;
+                <a href="/privatemessage"> Private Messages </a>
+                &nbsp;&bull;&nbsp;
+                <a href="/logout"> Log out </a>
                 {#else}
                     <a href="/login" class="text-xs hover:text-orange-400">Log in</a>
                     <a href="/register" class="text-xs hover:text-orange-400">Register</a>
