@@ -16,6 +16,10 @@
             <div class="header-member-panel">
                 {#if auth.loggedIn}
                 Hello {#userLink user=auth.loggedUser /}
+                {#if auth.loggedUser.type.toString() == "ADMINISTRATOR"}
+                &nbsp;&bull;&nbsp;
+                <a href="/admin"> Admin Dashboard </a>
+                {/if}
                 &nbsp;&bull;&nbsp;
                 <a href="/privatemessage"> Private Messages </a>
                 &nbsp;&bull;&nbsp;

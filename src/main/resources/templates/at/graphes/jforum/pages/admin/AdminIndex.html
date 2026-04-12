@@ -1,0 +1,28 @@
+{#include at/graphes/jforum/components/Layout.html title="Admin Dashboard"}
+    {#body}
+    <h1>Admin Dashboard - Manage Boards</h1>
+    <p><a href="/admin/create-board" class="btn">Create New Board</a></p>
+    <table class="t-data-grid">
+        <thead>
+            <tr>
+                <th>Board ID</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {#for board in boards}
+            <tr>
+                <td>{board.id}</td>
+                <td><a href="/board/{board.id}">{board.name}</a></td>
+                <td>{board.description}</td>
+                <td>
+                    <a href="/admin/edit-board/{board.id}" class="btn">Edit</a>
+                </td>
+            </tr>
+        {/for}
+        </tbody>
+    </table>
+    {/body}
+{/include}

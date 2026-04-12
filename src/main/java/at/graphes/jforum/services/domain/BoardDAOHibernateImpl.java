@@ -36,7 +36,11 @@ public class BoardDAOHibernateImpl implements BoardDAO {
     @Override
     @Transactional
     public Board save(Board b) {
-       s.persist(b);
+       if (b.getId() != null && b.getId() != 0) {
+           b = s.merge(b);
+       } else {
+           s.persist(b);
+       }
        s.flush();
        s.refresh(b);
        return b;

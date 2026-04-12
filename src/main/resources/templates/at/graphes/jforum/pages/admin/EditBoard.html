@@ -1,0 +1,18 @@
+{#include at/graphes/jforum/components/Layout.html title="Edit Board"}
+    {#body}
+    <h1>Edit Board</h1>
+    <form method="POST" action="/admin/edit-board/{board.id}">
+        <div>
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" value="{board.name}" required />
+        </div>
+        <div>
+            <label for="description">Description:</label>
+            <input type="text" id="description" name="description" value="{board.description}" />
+        </div>
+        <div>
+            <input type="submit" value="Save Board" />
+        </div>
+    </form>
+    {/body}
+{/include}

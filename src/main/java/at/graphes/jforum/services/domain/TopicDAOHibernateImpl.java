@@ -54,4 +54,14 @@ public class TopicDAOHibernateImpl implements TopicDAO {
         return t;
     }
 
+    @Override
+    @Transactional
+    public void delete(Topic t) {
+        s.remove(s.contains(t) ? t : s.merge(t));
+    }
+
+    @Override
+    public Topic findById(Long id) {
+        return s.find(Topic.class, id);
+    }
 }
