@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="/layout/layout.css" type="text/css"/>
 </head>
 <body class="min-h-screen">
+    <a href="#main-content" class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:p-4 focus:bg-white focus:text-blue-900 focus:font-bold">Skip to main content</a>
     <!-- BEGIN: MainHeader -->
     <header class="w-full">
         <!-- Top Aqua Bar -->
@@ -49,7 +50,7 @@
     <!-- END: MainHeader -->
 
     <!-- BEGIN: MainContent -->
-    <main class="container mx-auto my-6 px-4">
+    <main id="main-content" tabindex="-1" class="container mx-auto my-6 px-4 focus:outline-none">
         <!-- Action Bar -->
         <div class="flex justify-between items-center mb-4">
             <div class="text-sm">
