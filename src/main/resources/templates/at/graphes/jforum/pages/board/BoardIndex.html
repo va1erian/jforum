@@ -46,6 +46,13 @@
                         {t.postDate}
                     </td>
                 </tr>
+                {#else}
+                <tr>
+                    <td colspan="5" class="p-8 text-center text-gray-500">
+                        <div class="mb-2">There are no topics in this board yet.</div>
+                        <a href="/topic/create?board={b.id}" class="text-blue-600 hover:text-orange-400 font-bold">Be the first to start a conversation!</a>
+                    </td>
+                </tr>
                 {/for}
             </tbody>
         </table>
