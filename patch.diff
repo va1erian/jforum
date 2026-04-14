@@ -1,0 +1,13 @@
+--- src/main/resources/templates/at/graphes/jforum/pages/topic/ViewTopic.html
++++ src/main/resources/templates/at/graphes/jforum/pages/topic/ViewTopic.html
+@@ -33,7 +33,12 @@
+                 </div>
+             </div>
+         </div>
++        {#else}
++        <div class="bg-gray-50 border border-gray-200 rounded-lg p-8 text-center text-gray-500">
++            <p class="mb-2">There are no replies to this topic yet.</p>
++            <a href="/post/new?topic={topic.id}" class="text-blue-600 hover:text-orange-400 font-bold">Be the first to reply!</a>
++        </div>
+         {/for}
+     </div>
